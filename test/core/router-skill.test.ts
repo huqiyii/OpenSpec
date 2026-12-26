@@ -3,7 +3,8 @@ import { promises as fs } from 'fs';
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import os from 'os';
 import path from 'path';
-import { skillFolderHash } from '../../src/core/skill-installer.js';
+import { expectedSkillFiles, skillFolderHash } from '../../src/core/skill-installer.js';
+import { version } from '../../package.json';
 import { cliProjectRoot, runCLI } from '../helpers/run-cli.js';
 
 // The router skill and its references/ files, installed and refreshed by the
@@ -18,7 +19,8 @@ const REFERENCES = [
 ];
 const ROUTER_FILES = ['SKILL.md', ...REFERENCES];
 
-const published = (file: string) => readFileSync(path.join(cliProjectRoot, 'skills', ROUTER, file), 'utf8');
+const expectedRouter = expectedSkillFiles(version, ['router']).get(ROUTER)!;
+const published = (file: string) => expectedRouter.get(file)!;
 /** Every file in a skill folder, by path inside it. */
 const filesIn = (folder: string) =>
   readdirSync(folder, { recursive: true, withFileTypes: true })
@@ -91,9 +93,13 @@ describe('the router skill and its references', { timeout: 60_000 }, () => {
   };
 
   it('publishes the router with its references, and SKILL.md says when to read each', () => {
-    expect(filesIn(path.join(cliProjectRoot, 'skills', ROUTER))).toEqual(ROUTER_FILES);
+    expect([...expectedRouter.keys()].sort()).toEqual(ROUTER_FILES);
     const skill = published('SKILL.md');
     for (const reference of REFERENCES) expect(skill).toContain(`\`${reference}\``);
+
+    // The skills.sh distribution bundles the router and all workflow references under skills/openspec/.
+    const consolidatedSkill = readFileSync(path.join(cliProjectRoot, 'skills', ROUTER, 'SKILL.md'), 'utf8');
+    for (const reference of REFERENCES) expect(consolidatedSkill).toContain(`\`${reference}\``);
   });
 
   describe('in a project', () => {

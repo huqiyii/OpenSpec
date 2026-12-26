@@ -5,6 +5,8 @@ import os from 'os';
 import { execFileSync } from 'node:child_process';
 import path from 'path';
 import { cliProjectRoot, runCLI } from '../helpers/run-cli.js';
+import { expectedSkillFiles } from '../../src/core/skill-installer.js';
+import { version } from '../../package.json';
 
 // A project's own skills are installed by the `skills` package, from the
 // repository's published skills/ folder. Every case runs the real CLI in a
@@ -58,7 +60,7 @@ describe("a project's skills, installed through the skills package", { timeout: 
     return result;
   };
   const skillFile = (name: string) => path.join(dir, '.agents', 'skills', name, 'SKILL.md');
-  const published = (name: string) => readFileSync(path.join(cliProjectRoot, 'skills', name, 'SKILL.md'), 'utf8');
+  const published = (name: string) => expectedSkillFiles(version).get(name)!.get('SKILL.md')!;
   const lockPath = () => path.join(dir, 'skills-lock.json');
   const setWorkflows = async (workflows: string[]) => {
     const file = path.join(home, '.config', 'openspec', 'config.json');

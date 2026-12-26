@@ -1,13 +1,6 @@
----
-name: openspec-onboard
-description: Guided onboarding for OpenSpec - walk through a complete workflow cycle with narration and real codebase work. Also use when the user says "openspec onboard" or "opsx onboard".
-allowed-tools: Bash(openspec:*)
-license: MIT
-compatibility: Requires openspec CLI.
-metadata:
-  author: openspec
-  version: "1.0"
----
+# openspec-onboard
+
+Guided onboarding for OpenSpec - walk through a complete workflow cycle with narration and real codebase work. Also use when the user says "openspec onboard" or "opsx onboard".
 
 Guide the user through their first complete OpenSpec workflow cycle. This is a teaching experience—you'll do real work in their codebase while explaining each step.
 
@@ -42,7 +35,7 @@ openspec --version 2>&1 || echo "CLI_NOT_INSTALLED"
 ```
 
 **If CLI not installed:**
-> OpenSpec CLI is not installed. Install it first, then come back to `openspec-onboard`.
+> OpenSpec CLI is not installed. Install it first, then come back to `references/onboard.md`.
 
 Stop here if not installed.
 
@@ -422,7 +415,7 @@ Then ask:
 Now we implement each task, checking them off as we go. I'll announce each one and occasionally note how the specs/design informed the approach.
 ```
 
-**DO:** Follow the installed `openspec-apply-change` workflow for this change and the selected store. As it works, announce each task and briefly point out where a spec or design decision guides the implementation.
+**DO:** Follow the installed `references/apply.md` workflow for this change and the selected store. As it works, announce each task and briefly point out where a spec or design decision guides the implementation.
 
 If Apply pauses or is blocked, show where it stopped and wait. If Apply is unavailable, tell the user how to enable it with `openspec config profile` and `openspec update`, and pause the tutorial here.
 
@@ -441,7 +434,7 @@ When a change is complete, we archive it. The archive workflow offers to merge i
 Archived changes become your project's decision history—you can always find them later to understand why something was built a certain way.
 ```
 
-**DO:** Archive the change using the `openspec-archive-change` workflow. Summarize the outcome and explain what remains if the change is still open. If the skill is unavailable, explain how to add it using `openspec config profile`, then `openspec update`. Do not archive another way.
+**DO:** Archive the change using the `references/archive.md` workflow. Summarize the outcome and explain what remains if the change is still open. If the skill is unavailable, explain how to add it using `openspec config profile`, then `openspec update`. Do not archive another way.
 
 ---
 

@@ -8,36 +8,36 @@ import {
   generateSkillFiles,
   getSkillTemplates,
 } from '../../../src/core/shared/skill-generation.js';
-import { transformToSharedSkillReferences } from '../../../src/utils/command-references.js';
 // @ts-expect-error - plain ESM helper shared with the generator script
-import { SKILLS_DIR, stripVolatileFrontmatter } from '../../../scripts/skillssh-shared.mjs';
+import {
+  buildConsolidatedSkillFiles,
+  CONSOLIDATED_SKILL_NAME,
+  SKILLS_DIR,
+} from '../../../scripts/skillssh-shared.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-// The committed `skills/<name>/SKILL.md` tree is the skills.sh distribution
+// The committed `skills/openspec/` tree is the consolidated skills.sh distribution
 // (`npx skills add Fission-AI/OpenSpec`). It must match what the generator
 // would produce from the live templates; regenerate with `pnpm generate:skills`.
 describe('skills.sh distribution parity', () => {
-  it('keeps committed skills/ in sync with the workflow templates', () => {
-    for (const { template, dirName } of getSkillTemplates()) {
-      for (const [file, content] of generateSkillFiles(template, 'skills.sh', transformToSharedSkillReferences)) {
-        const committed = readFileSync(join(repoRoot, SKILLS_DIR, dirName, file), 'utf8');
-        expect(committed, `${dirName}/${file} is stale — run \`pnpm generate:skills\``).toBe(
-          stripVolatileFrontmatter(content)
-        );
-      }
+  it('keeps committed skills/ in sync with the consolidated workflow templates', () => {
+    const generated = buildConsolidatedSkillFiles(getSkillTemplates(), generateSkillFiles);
+    for (const [file, content] of generated) {
+      const committed = readFileSync(join(repoRoot, SKILLS_DIR, CONSOLIDATED_SKILL_NAME, file), 'utf8');
+      expect(committed, `${CONSOLIDATED_SKILL_NAME}/${file} is stale — run \`pnpm generate:skills\``).toBe(
+        content
+      );
     }
   });
 
-  // Guard against extra, renamed, or symlinked entries that the per-template
-  // loop above would never visit: the committed tree must be exactly what the
-  // generator owns — README.md plus one real directory per template, each
-  // holding exactly the files the generator writes for it.
+  // Guard against extra, renamed, or symlinked entries that the loop above
+  // would never visit: the committed tree must be exactly what the generator
+  // owns — README.md plus the single consolidated `openspec` directory holding
+  // exactly the files the generator writes for it.
   it('commits exactly the generated file set — no extra or symlinked entries', () => {
     const skillsRoot = join(repoRoot, SKILLS_DIR);
-    const expectedDirs = getSkillTemplates()
-      .map(({ dirName }) => dirName)
-      .sort();
+    const expectedDirs = [CONSOLIDATED_SKILL_NAME];
 
     const entries = readdirSync(skillsRoot, { withFileTypes: true });
     for (const entry of entries) {
@@ -55,18 +55,16 @@ describe('skills.sh distribution parity', () => {
     expect(dirs).toEqual(expectedDirs);
     expect(files).toEqual(['README.md']);
 
-    for (const { template, dirName } of getSkillTemplates()) {
-      const inner = readdirSync(join(skillsRoot, dirName), { withFileTypes: true, recursive: true })
-        .filter((e) => !(e.isFile() && e.name.startsWith('.')));
-      for (const entry of inner) {
-        expect(entry.isSymbolicLink(), `skills/${dirName}/${entry.name} must not be a symlink`).toBe(false);
-      }
-      const committed = inner
-        .filter((e) => e.isFile())
-        .map((e) => relative(join(skillsRoot, dirName), join(e.parentPath, e.name)).split(sep).join('/'))
-        .sort();
-      const generated = [...generateSkillFiles(template, 'skills.sh').keys()].sort();
-      expect(committed, `skills/${dirName} must contain only the generated files`).toEqual(generated);
+    const inner = readdirSync(join(skillsRoot, CONSOLIDATED_SKILL_NAME), { withFileTypes: true, recursive: true })
+      .filter((e) => !(e.isFile() && e.name.startsWith('.')));
+    for (const entry of inner) {
+      expect(entry.isSymbolicLink(), `skills/${CONSOLIDATED_SKILL_NAME}/${entry.name} must not be a symlink`).toBe(false);
     }
+    const committed = inner
+      .filter((e) => e.isFile())
+      .map((e) => relative(join(skillsRoot, CONSOLIDATED_SKILL_NAME), join(e.parentPath, e.name)).split(sep).join('/'))
+      .sort();
+    const generated = [...buildConsolidatedSkillFiles(getSkillTemplates(), generateSkillFiles).keys()].sort();
+    expect(committed, `skills/${CONSOLIDATED_SKILL_NAME} must contain only the generated files`).toEqual(generated);
   });
 });

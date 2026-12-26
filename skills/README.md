@@ -1,14 +1,15 @@
-# OpenSpec skills for skills.sh
+# OpenSpec skill for skills.sh
 
-Install the OpenSpec workflow skills into any [skills.sh](https://skills.sh)-compatible agent:
+Install the consolidated OpenSpec skill into any [skills.sh](https://skills.sh)-compatible agent:
 
 ```bash
 npx skills add Fission-AI/OpenSpec
 ```
 
-Each `openspec-*/SKILL.md` here is the same skill `openspec init` writes into a
-project. The skills drive the `openspec` CLI, so for the full setup (CLI +
-`openspec/` project scaffolding + slash commands) run:
+All OpenSpec workflows are bundled under a single `openspec` skill (`skills/openspec/SKILL.md`),
+with each workflow guide stored under `skills/openspec/references/`. The skill drives the
+`openspec` CLI, so for the full setup (CLI + `openspec/` project scaffolding + profile-managed
+skills) run:
 
 ```bash
 npx openspec@latest init

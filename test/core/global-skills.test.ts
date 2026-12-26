@@ -1,4 +1,4 @@
-import { skillFolderHash } from '../../src/core/skill-installer.js';
+import { expectedSkillFiles, skillFolderHash } from '../../src/core/skill-installer.js';
 import { version } from '../../package.json';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { promises as fs } from 'fs';
@@ -219,7 +219,10 @@ describe('skills installed for this machine', { timeout: 60_000 }, () => {
     await fs.writeFile(custom, 'Team instructions');
     const excluded = path.join(canonical, 'openspec-onboard');
     await fs.mkdir(excluded);
-    await fs.copyFile(path.join(cliProjectRoot, 'skills/openspec-onboard/SKILL.md'), path.join(excluded, 'SKILL.md'));
+    await fs.writeFile(
+      path.join(excluded, 'SKILL.md'),
+      expectedSkillFiles(version, ['onboard']).get('openspec-onboard')!.get('SKILL.md')!
+    );
     const result = await cli(dir, 'update');
     expect(result.exitCode, result.stderr).toBe(0);
     expect(read()).toEqual(fresh);

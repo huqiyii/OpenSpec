@@ -1,18 +1,18 @@
 ---
 name: openspec
-description: The starting point for anything OpenSpec. Use for any edit to openspec/config.yaml, even a single rule. Use when the user asks for OpenSpec work without naming a skill, is unsure how to do something in OpenSpec, asks where a change stands or what to do next, or asks for several OpenSpec steps at once. Also use when the user says "openspec" and no more specific OpenSpec skill fits.
+description: The complete OpenSpec workflow skill (explore, propose, new, continue, fast-forward, update, apply, verify, sync, archive, bulk-archive, onboard, status, and config). Use for any OpenSpec task, spec-driven change workflow, or edit to openspec/config.yaml.
 allowed-tools: Bash(openspec:*)
 license: MIT
 compatibility: Requires openspec CLI.
 metadata:
   author: openspec
   version: "1.0"
-  references: "0d38a532e6f8"
+  references: "2714e4f4e775"
 ---
 
 OpenSpec helps people and coding agents agree on what software should do, and keeps that agreement true as the code changes. Each change is planned as an update to the specs, reviewed before code is written, and merged into them once it is built.
 
-Use the reference or workflow skill that matches the request.
+Read the reference file that matches the request and follow its steps.
 
 **How OpenSpec fits together**
 
@@ -41,28 +41,27 @@ In both branches, never create the root as a side effect: do not run `openspec i
 - Writing or editing project guidance in `openspec/config.yaml` or `config.yml` → `references/project-config.md`
 - General help, setup, lifecycle actions or troubleshooting → `references/answers.md`
 
-**Pick the skill**
+**Pick the workflow**
 
-When the user asks for work, find the row that matches, then use that skill and follow its steps.
+When the user asks for work, find the row that matches, read that reference file, and follow its steps.
 
 | The user wants to | Use |
 |---|---|
-| think an idea or problem through before deciding what to build | `openspec-explore` |
-| describe what to build and get the whole plan: proposal, specs, design, tasks | `openspec-propose` |
-| start a change and write its plan one artifact at a time | `openspec-new-change` |
-| write the next artifact of a change | `openspec-continue-change` |
-| write every remaining artifact of a change at once | `openspec-ff-change` |
-| revise the plan of an existing change | `openspec-update-change` |
-| implement the tasks of a change | `openspec-apply-change` |
-| check the code against a change before archiving it | `openspec-verify-change` |
-| update the main specs from a change and keep the change open | `openspec-sync-specs` |
-| finish a change and archive it | `openspec-archive-change` |
-| archive several finished changes at once | `openspec-bulk-archive-change` |
-| take a guided first run through OpenSpec | `openspec-onboard` |
+| think an idea or problem through before deciding what to build | `references/explore.md` |
+| describe what to build and get the whole plan: proposal, specs, design, tasks | `references/propose.md` |
+| start a change and write its plan one artifact at a time | `references/new.md` |
+| write the next artifact of a change | `references/continue.md` |
+| write every remaining artifact of a change at once | `references/ff.md` |
+| revise the plan of an existing change | `references/update.md` |
+| implement the tasks of a change | `references/apply.md` |
+| check the code against a change before archiving it | `references/verify.md` |
+| update the main specs from a change and keep the change open | `references/sync.md` |
+| finish a change and archive it | `references/archive.md` |
+| archive several finished changes at once | `references/bulk-archive.md` |
+| take a guided first run through OpenSpec | `references/onboard.md` |
 
 - If the request could mean more than one row, ask which, naming the choices.
-- If the required skill is unavailable, stop at that step and tell the user which skill to add using `openspec config profile`, then `openspec update`. Do not substitute another workflow unless the user explicitly requests an alternative.
 
 **Several steps at once**
 
-For requests with several steps, such as "implement this change, then archive it", run them in order, one skill at a time. Follow each skill's instructions and finish it before starting the next. Stop if a skill needs user input or is unavailable, and explain what remains. If you know a later skill is unavailable, mention it before starting.
+For requests with several steps, such as "implement this change, then archive it", run them in order, one workflow at a time. Read and follow each reference file's instructions and finish it before starting the next. Stop if a workflow needs user input, and explain what remains.

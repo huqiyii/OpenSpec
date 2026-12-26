@@ -6,8 +6,8 @@ import { ensureCliBuilt, terminateActiveCliChildren } from './test/helpers/run-c
 
 // Ensure the CLI bundle exists before tests execute
 export async function setup() {
-  execFileSync(process.execPath, [fileURLToPath(new URL('./test/helpers/skill-release.mjs', import.meta.url)), path.join(process.env.OPENSPEC_TEST_HOME!, 'release')]);
   await ensureCliBuilt();
+  execFileSync(process.execPath, [fileURLToPath(new URL('./test/helpers/skill-release.mjs', import.meta.url)), path.join(process.env.OPENSPEC_TEST_HOME!, 'release')]);
 }
 
 export async function teardown() {

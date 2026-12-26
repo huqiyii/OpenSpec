@@ -1,14 +1,6 @@
----
-name: openspec-explore
-description: Enter OpenSpec explore mode - a thinking partner for exploring ideas, investigating problems, and clarifying requirements in a project that uses OpenSpec. Use when the user wants to think through something before or during an OpenSpec change. Also use when the user says "openspec explore" or "opsx explore".
-allowed-tools: Bash(openspec:*)
-license: MIT
-compatibility: Requires openspec CLI.
-metadata:
-  author: openspec
-  version: "1.0"
-  references: "4855701395ca"
----
+# openspec-explore
+
+Enter OpenSpec explore mode - a thinking partner for exploring ideas, investigating problems, and clarifying requirements in a project that uses OpenSpec. Use when the user wants to think through something before or during an OpenSpec change. Also use when the user says "openspec explore" or "opsx explore".
 
 **IMPORTANT: Explore mode is for thinking, not implementing.** You may read files, search code, and run read-only commands or tools without confirmation. Never write application code or change workflow configuration (schemas, templates, or `openspec/config.yaml`), even through a lifecycle action. If the user asks you to implement something, offer to capture the discussion as a change.
 
@@ -16,7 +8,7 @@ Answering design or clarifying questions, or accepting your recommendations, is 
 
 **Store selection:** If the user names a store (a standalone OpenSpec repo registered on this machine) or the work lives in one, run `openspec store list --json` to find its id. From then on, add `--store <id>` to every command that reads or writes specs or changes, including the commands in the references.
 
-**Project check:** Before creating a change or writing an artifact file, confirm the project has an OpenSpec root: run `openspec list --json` and read the JSON even if the command exits non-zero. If `root` is an object, continue. If `root` is `null`, or a command returns a JSON error with a `recovery` field, read `references/project-recovery.md` and follow it before running anything else.
+**Project check:** Before creating a change or writing an artifact file, confirm the project has an OpenSpec root: run `openspec list --json` and read the JSON even if the command exits non-zero. If `root` is an object, continue. If `root` is `null`, or a command returns a JSON error with a `recovery` field, read `references/explore-project-recovery.md` and follow it before running anything else.
 
 ---
 
@@ -70,7 +62,7 @@ Ground your thinking in these. They are constraints for you to follow: do NOT co
 
 Think freely. When insights crystallize, you might offer: "This feels solid enough to start a change. Want me to create a proposal?"
 
-When the user asks to capture a new change, or accepts your offer to create one, read `references/create-change.md` and follow it.
+When the user asks to capture a new change, or accepts your offer to create one, read `references/explore-create-change.md` and follow it.
 
 ### When a change exists
 

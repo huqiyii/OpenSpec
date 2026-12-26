@@ -944,10 +944,12 @@ describe('InitCommand', () => {
       const skillFile = path.join(testDir, '.claude', 'skills', 'openspec-explore', 'SKILL.md');
       const content = await fs.readFile(skillFile, 'utf-8');
 
-      // The same file the repository publishes in skills/, for every release.
+      // The same file the CLI installs for this release, with no generatedBy version.
       expect(content).not.toContain('generatedBy');
+      const { expectedSkillFiles } = await import('../../src/core/skill-installer.js');
+      const { version } = await import('../../package.json');
       expect(content).toBe(
-        await fs.readFile(path.join(process.cwd(), 'skills', 'openspec-explore', 'SKILL.md'), 'utf-8')
+        expectedSkillFiles(version, ['explore']).get('openspec-explore')!.get('SKILL.md')
       );
     });
   });
